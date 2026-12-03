@@ -24,6 +24,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/sync-notes.mjs .notes src/content/blog
+        env:
+          NODE_ENV: production
       - run: pnpm build
       - uses: cloudflare/pages-action@v1
         with:
